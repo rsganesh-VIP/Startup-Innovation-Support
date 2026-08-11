@@ -1,0 +1,102 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+:root {
+  --bg-dark: #0a0a0f;
+  --surface: #12121a;
+  --surface-hover: #1a1a26;
+  --border: #2a2a3c;
+  --sunrise-orange: #ff6b35;
+  --sunrise-pink: #ec4899;
+  --sunrise-purple: #8b5cf6;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: #f3f4f6;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a3c;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff6b35;
+}
+
+/* Glassmorphism utility */
+.glass-card {
+  background: rgba(18, 18, 26, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-card-hover:hover {
+  background: rgba(26, 26, 38, 0.85);
+  border-color: rgba(255, 107, 53, 0.4);
+  box-shadow: 0 10px 30px -10px rgba(255, 107, 53, 0.2);
+  transform: translateY(-2px);
+}
+
+.glass-input {
+  background: rgba(10, 10, 15, 0.8);
+  border: 1px solid #2a2a3c;
+  color: #f3f4f6;
+  transition: all 0.2s ease;
+}
+.glass-input:focus {
+  outline: none;
+  border-color: #ff6b35;
+  box-shadow: 0 0 12px rgba(255, 107, 53, 0.3);
+}
+
+/* Sunrise Gradient Text */
+.text-gradient {
+  background: linear-gradient(135deg, #ff6b35 0%, #ec4899 50%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-sunrise {
+  background: linear-gradient(135deg, #ff6b35 0%, #ec4899 50%, #8b5cf6 100%);
+}
+
+.bg-sunrise-hover:hover {
+  background: linear-gradient(135deg, #ff7a47 0%, #f458a7 50%, #9969f8 100%);
+}
+
+/* Neon Glows */
+.glow-orange {
+  box-shadow: 0 0 20px rgba(255, 107, 53, 0.35);
+}
+.glow-purple {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.35);
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
